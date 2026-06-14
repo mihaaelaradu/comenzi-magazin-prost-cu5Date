@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: comenzi-magazin
+
+server:
+  port: 8080

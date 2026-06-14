@@ -1,0 +1,20 @@
+[CLIENTI]
+Ion Popescu;ion@gmail.com
+Maria Ionescu;maria@gmail.com
+Andrei Georgescu;andrei@gmail.com
+Elena Dumitrescu;elena@gmail.com
+Vlad Marin;vlad@gmail.com
+
+[COMENZI]
+2026-06-10T10:00;Laptop Lenovo;PLASATA;1
+2026-06-11T12:30;Telefon Samsung;PROCESATA;2
+2026-06-12T09:15;Mouse Logitech;EXPEDIATA;3
+2026-06-13T14:45;Monitor LG;LIVRATA;4
+2026-06-14T16:20;Tastatura Redragon;ANULATA;5
+
+[NOTIFICARI]
+Comanda a fost plasata.;2026-06-10T10:05;false;1
+Comanda este in procesare.;2026-06-11T12:40;true;2
+Comanda a fost expediata.;2026-06-12T09:30;false;3
+Comanda a fost livrata.;2026-06-13T15:00;true;4
+Comanda a fost anulata.;2026-06-14T16:30;false;5

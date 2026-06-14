@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comenzi Magazin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            background-color: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .actions a {
+            margin-right: 8px;
+            text-decoration: none;
+            color: #1976d2;
+        }
+
+        .actions a.anulare {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Lista comenzilor</h1>
+
+<a class="button" th:href="@{/comenzi/noua}">Adauga comanda noua</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Data comanda</th>
+        <th>Stare</th>
+        <th>Client ID</th>
+        <th>Nume client</th>
+        <th>Email client</th>
+        <th>Actiuni</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="comanda : ${comenzi}">
+        <td th:text="${comanda.id}">1</td>
+        <td th:text="${comanda.dataOra}">2026-06-15T10:00</td>
+        <td th:text="${comanda.stare}">PLASATA</td>
+        <td th:text="${comanda.clientId}">1</td>
+        <td th:text="${comanda.clientNume}">Ion Popescu</td>
+        <td th:text="${comanda.clientEmail}">ion@email.com</td>
+        <td class="actions">
+            <a th:href="@{/comenzi/{id}/proceseaza(id=${comanda.id})}">Proceseaza</a>
+            <a th:href="@{/comenzi/{id}/expediaza(id=${comanda.id})}">Expediaza</a>
+            <a th:href="@{/comenzi/{id}/livreaza(id=${comanda.id})}">Livreaza</a>
+            <a class="anulare" th:href="@{/comenzi/{id}/anuleaza(id=${comanda.id})}">Anuleaza</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
